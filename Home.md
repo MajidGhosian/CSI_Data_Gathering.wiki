@@ -1,0 +1,6 @@
+# Channel State Information (CSI)
+Channel State Information (CSI) is a property of a communication link that attracts a lot of attention in recent years. CSI data shows how the signal propagates from transmitter to receiver and based on the propagation patterns, researchers achieve lots of information about the propagation environment. For example, the human body is one of the objects in the environment that can reflect the received signal (propagation). So, based on the difference of propagated data, we can decide which activities or gestures the user had done. You can learn more about this property from [its page in wikipedia](https://en.wikipedia.org/wiki/Channel_state_information).
+
+# Data Gathering
+As you probably know, for gathering this data we need at least two devices: one transmitter and one receiver. The transmitter is the device that sends the Wi-Fi signal and the receiver is the device that receives the sent signal (We can use transceivers instead of each of them. transceivers are devices that can transmit and receive at the same time). These devices could be commercial devices like laptops, personal computers, mobile phones, routers, and so on, or any chipsets with a Wi-Fi antenna.
+## Tools
