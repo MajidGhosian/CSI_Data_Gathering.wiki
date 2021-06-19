@@ -26,4 +26,8 @@ a step-by-step guideline **✓**
 
 I installed 3 of them (except Intel 5300) and couldn't reach the result except in the last one. For using the ESP32 CSI toolkit you only need to follow the steps of [this link](https://github.com/StevenMHernandez/ESP32-CSI-Tool). I only used their active_ap project to create an access point using ESP32.
 
+![ESP32 microcontroller chipset](https://drive.google.com/file/d/1O5Yv2hmfLbJhg8SoTRC3roN-2ySUlhH4/view?usp=sharing)
+
+![](https://drive.google.com/file/d/1mTCfwVjk5Poowf7htcd3QhDcIg8_0hIJ/view?usp=sharing)
+
 
