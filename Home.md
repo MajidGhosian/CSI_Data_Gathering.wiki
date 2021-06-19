@@ -10,3 +10,20 @@ There are many tools developed for gathering CSI data using different hardware. 
 * Wi-ESP: This tool was presented in 2020. For using this tool you don't need to have a specific network card on your laptop or PC but you only need to buy at least one ESP 32 chipset which is around $15. Although there is a [paper](https://www.researchgate.net/publication/341446512_Wi-ESP-A_tool_for_CSI-based_Device-Free_Wi-Fi_Sensing_DFWS), and a [Github](https://wrlab.github.io/Wi-ESP/) for this tool, I couldn't find a specific step-by-step installation guide for it. There is some code in their Github about udp_server, udp_client, and so on but there is no detailed guideline to show how it should be installed.
 * ESP32 CSI Toolkit: For using this toolkit like the previous one, you need at least one ESP32 chipset. This toolkit contains a detailed installation guide and is easy to use. You can find the details about this toolkit [here](https://stevenmhernandez.github.io/ESP32-CSI-Tool/).
 
+You can see the summary of the explanation as follow:
+* **Intel 5300**
+a device with specific hardware,
+a step-by-step guideline **X**
+* **Atheros**
+a device with specific hardware,
+a step-by-step guideline **✓**
+* **Wi-ESP**
+ESP32 microcontroller,
+a step-by-step guideline **X**                  
+* **ESP32 CSI Toolkit**
+ESP32 microcontroller,
+a step-by-step guideline **✓**
+
+I installed 3 of them (except Intel 5300) and couldn't reach the result except in the last one. For using the ESP32 CSI toolkit you only need to follow the steps of [this link](https://github.com/StevenMHernandez/ESP32-CSI-Tool). I only used their active_ap project to create an access point using ESP32.
+
+
