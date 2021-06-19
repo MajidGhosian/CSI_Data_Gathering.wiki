@@ -25,7 +25,8 @@ ESP32 microcontroller,
 a step-by-step guideline **✓**
 
 I installed 3 of them (except Intel 5300) and couldn't reach the result except in the last one. For using the ESP32 CSI toolkit you only need to follow the steps of [this link](https://github.com/StevenMHernandez/ESP32-CSI-Tool). I only used their active_ap project to create an access point using ESP32.
-After I set the configuration in `make menuconfig` I build it on the ESP32 by `make flash monitor`. It creates an access point (AP) by my preset SSID and password. Then connected to the access point using another device (my mobile-phone) and the results appear on the AP console.
-
+After I set the configuration in `make menuconfig` I build it on the ESP32 by `make flash monitor`. It creates an access point (AP) by my preset SSID and password. Then connected to the access point using another device (my mobile phone) and the results appear on the AP console as you can see in the following image:
+![CSI Data](https://github.com/MajidGhosian/CSI_Data_Gathering/blob/main/CSI%20Data.png)
+The AP will receive the CSI data dynamically until my device is connected to it. After you received this data you can save it into the file and do your analysis (Machine Learning or etc) on it.
 
 
