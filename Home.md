@@ -25,8 +25,25 @@ ESP32 microcontroller,
 a step-by-step guideline **✓**
 
 I installed 3 of them (except Intel 5300) and couldn't reach the result except in the last one. For using the ESP32 CSI toolkit you only need to follow the steps of [this link](https://github.com/StevenMHernandez/ESP32-CSI-Tool). I only used their active_ap project to create an access point using ESP32.
-After I set the configuration in `make menuconfig` I build it on the ESP32 by `make flash monitor`. It creates an access point (AP) by my preset SSID and password. Then connected to the access point using another device (my mobile phone) and the results appear on the AP console as you can see in the following image:
+After I set the configuration in `make menuconfig` I build it on the ESP32 by `make flash monitor`. It creates an access point (AP) by my preset SSID and password. Then connected to the access point using another device (my mobile phone) and the results appear on the AP console as you can see in the following image. The AP will receive the CSI data dynamically until my device is connected to it. After you received this data you can save it into the file and do your analysis (Machine Learning or etc) on it.
 ![CSI Data](https://github.com/MajidGhosian/CSI_Data_Gathering/blob/main/CSI%20Data.png)
-The AP will receive the CSI data dynamically until my device is connected to it. After you received this data you can save it into the file and do your analysis (Machine Learning or etc) on it.
 
+### ESP32 CSI Toolkit
+The details of the implementation of this toolkit are available at [this link](https://github.com/StevenMHernandez/ESP32-CSI-Tool). I did the following steps one-by-one and reach the CSI data:
+1. **Download and Install ESP**:
+You can download the ESP zip file using [this link](https://dl.espressif.com/dl/esp32_win32_msys2_environment_and_toolchain-20181001.zip). After downloading this file, I created a folder in C: drive, named esp, and another folder inside that named esp. then extract the zip file in this folder: C:\esp\esp
+
+2. **Install ESP-IDF v3.3.1**:
+After installing ESP, you need to install ESP-IDF. For using this toolkit you need v3.3.1 of ESP-IDF. Detail instructions of this step are available at [this link](https://docs.espressif.com/projects/esp-idf/en/v3.3.1/get-started/index.html). You only need to open a cmd on windows and enter the following lines to clone the esp-idf from its git repository:
+`cd ~/esp` then
+`git clone -b v3.3.1 --recursive https://github.com/espressif/esp-idf.git`
+
+3. **Download ESP32 CSI Toolkit**:
+Now, we should download the toolkit from [this link](https://github.com/StevenMHernandez/ESP32-CSI-Tool/archive/master.zip). We need to extract this zip file into a folder. There is a tricky step here. You should not extract this file into a folder under C:\esp\esp. It can cause some errors in the next step. So, I extracted this zip file into the example folder of esp-idf in this path: C:\esp\esp-idf\examples.
+
+4. **Connect ESP32 Device**:
+In this step, you only need to connect the ESP32 device to your computer and do some configuration. For this task, you need a micro USB to USB cable. Each USB port in your laptop has a name. After connecting the device to your laptop you can open Device Manager on Windows and find the name of your connected USB port. In my case this name is COM3. You need to run the mingw32.exe command line from the C:/esp/esp/msys32 folder. navigate to the C:\esp\esp-idf\examples\ESP32-CSI-Tool-master\active_ap and run `make menuconfig`. In the configuration menu, you need to set some configuration that was mentioned in [this link](https://github.com/StevenMHernandez/ESP32-CSI-Tool).
+
+5. **Flash and Monitor**:
+Finally, in the mingw32 command line, you only need to run `make flash monitor` in the active_ap project. After few minutes you can see the access point is running but not receiving any data. because there is no device connected to it as a station. Now, if you didn't change the SSID and Password in the ESP32 configuration your access point name would be "myssid". You can find a network by this name on all of your devices (laptops, smartphones, etc). You only need to connect one of those devices to this network. The password of this network was set in step 4. By doing this, you can see the CSI data on your access point console. You will receive new data almost after each second.
 
